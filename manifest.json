@@ -1,0 +1,16 @@
+{
+  "id": "com.yyyywaiwai.codex-plusplus-ratelimit-indicator",
+  "name": "Codex++ Ratelimit Indicator",
+  "version": "0.1.0",
+  "githubRepo": "yyyywaiwai/codex-plusplus-ratelimit-indicator",
+  "description": "Shows Codex app rate-limit usage as compact progress indicators.",
+  "author": {
+    "name": "yyyywaiwai",
+    "url": "https://github.com/yyyywaiwai"
+  },
+  "homepage": "https://github.com/yyyywaiwai/codex-plusplus-ratelimit-indicator",
+  "tags": ["ui", "status", "rate-limit"],
+  "scope": "both",
+  "main": "index.cjs",
+  "permissions": ["settings", "ipc"]
+}

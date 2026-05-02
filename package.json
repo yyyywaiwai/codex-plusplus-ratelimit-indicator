@@ -1,0 +1,12 @@
+{
+  "name": "codex-plusplus-ratelimit-indicator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "validate": "codexplusplus validate-tweak ."
+  },
+  "devDependencies": {
+    "@codex-plusplus/sdk": "^0.1.3"
+  }
+}
