@@ -112,6 +112,11 @@ function installComposerMount() {
     const composer = findComposer();
 
     let root = document.getElementById(ROOT_ID);
+    if (!composer) {
+      root?.remove();
+      return false;
+    }
+
     let shouldRender = false;
     if (!root) {
       root = buildRoot();
@@ -119,9 +124,9 @@ function installComposerMount() {
     }
 
     const target =
-      (composer ? findWorkspaceRowMountTarget(composer) : null) ||
+      findWorkspaceRowMountTarget(composer) ||
       findComposerControlMountTarget(composer) ||
-      findFixedFallbackMountTarget();
+      findFixedFallbackMountTarget(composer);
     if (target && root.parentElement !== target.parent) {
       target.parent.insertBefore(root, target.before || null);
       shouldRender = true;
@@ -937,7 +942,9 @@ function findModelButton(root) {
   return candidates[0] || null;
 }
 
-function findFixedFallbackMountTarget() {
+function findFixedFallbackMountTarget(composer) {
+  const rect = composer.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.45 || rect.width < 320) return null;
   return { parent: document.body || document.documentElement, before: null, mode: "fixed" };
 }
 
@@ -989,6 +996,7 @@ function findWideFlexRow(node) {
 function isLikelyComposer(node) {
   const rect = node.getBoundingClientRect();
   if (rect.width < 180 || rect.height < 20) return false;
+  if (rect.top < window.innerHeight * 0.45) return false;
 
   const text = [
     node.getAttribute("aria-label"),
