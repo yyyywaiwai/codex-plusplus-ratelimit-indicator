@@ -123,6 +123,11 @@ function installComposerMount() {
       shouldRender = true;
     }
 
+    if (isStableCurrentMount(root, composer)) {
+      if (shouldRender) render(root);
+      return true;
+    }
+
     const target =
       findWorkspaceRowMountTarget(composer) ||
       findComposerControlMountTarget(composer) ||
@@ -164,6 +169,22 @@ function installComposerMount() {
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
   cleanupFns.push(() => observer.disconnect());
+}
+
+function isStableCurrentMount(root, composer) {
+  if (!root.parentElement || !root.isConnected || !isVisible(root.parentElement)) return false;
+
+  const mode = root.dataset.mountMode || "inline";
+  if (mode === "fixed") return true;
+
+  const composerRect = findComposerContainer(composer).getBoundingClientRect();
+  const parentRect = root.parentElement.getBoundingClientRect();
+  if (parentRect.width < 240 || parentRect.height < 18) return false;
+
+  const nearComposer =
+    parentRect.top >= composerRect.top - 16 &&
+    parentRect.top <= composerRect.bottom + 96;
+  return nearComposer;
 }
 
 function installUsageRefresh() {
