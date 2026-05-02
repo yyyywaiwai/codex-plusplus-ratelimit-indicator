@@ -684,7 +684,7 @@ function bucketFromUsageWindow(window, label) {
     label,
     limit: 100,
     remaining,
-    reset: formatUsageReset(window.reset_at),
+    reset: resetTimestamp(window.reset_at) || formatUsageReset(window.reset_at),
   };
 }
 
